@@ -5,8 +5,8 @@ public class Main {
     public static void main(String[] args) {
         ConcurrentBank bank = new ConcurrentBank();
 
-        BankAccount account1 = new BankAccount(1000);
-        BankAccount account2 = new BankAccount(500);
+        BankAccount account1 = new BankAccount(1000, "Ivanod");
+        BankAccount account2 = new BankAccount(500, "Petrov");
 
         bank.createAccount("Ivanov", account1);
         bank.createAccount("Petrov", account2);

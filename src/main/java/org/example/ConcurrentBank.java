@@ -12,8 +12,8 @@ public class ConcurrentBank {
         BankAccount sender = accounts.get(from);
         BankAccount receiver = accounts.get(to);
         if (sender == null && receiver == null) return false;
-        BankAccount first = sender.hashCode() < receiver.hashCode() ? sender:receiver;
-        BankAccount second = (first == sender) ? receiver:sender;
+        BankAccount first = sender.getId().compareTo(receiver.getId()) < 0 ? sender : receiver;
+        BankAccount second = first == sender ? receiver : sender;
         synchronized (first) {
             synchronized (second) {
                 if (sender.getBalance() >= amount) {
