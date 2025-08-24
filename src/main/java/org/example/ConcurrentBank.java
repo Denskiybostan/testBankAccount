@@ -11,11 +11,16 @@ public class ConcurrentBank {
     public boolean transfer(String from, String to, int amount) {
         BankAccount sender = accounts.get(from);
         BankAccount receiver = accounts.get(to);
-        if (sender != null && receiver != null) {
-            if (sender.getBalance() >= amount) {
-                sender.withdraw(amount);
-                receiver.deposit(amount);
-                return true;
+        if (sender == null && receiver == null) return false;
+        BankAccount first = sender.hashCode() < receiver.hashCode() ? sender:receiver;
+        BankAccount second = (first == sender) ? receiver:sender;
+        synchronized (first) {
+            synchronized (second) {
+                if (sender.getBalance() >= amount) {
+                    sender.withdraw(amount);
+                    receiver.deposit(amount);
+                    return true;
+                }
             }
         }
         return false;
